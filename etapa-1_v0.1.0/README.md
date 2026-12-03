@@ -1,0 +1,25 @@
+# Presentation Timer
+
+Temporizador flotante para presentaciones. Portable, sin instalación, sin administrador y sin Internet.
+
+Versión actual: **0.1.0**
+
+## Requisitos de desarrollo
+
+- Windows 10/11 x64
+- .NET SDK 10 (LTS), fijado en `global.json`
+- Git
+- VS Code con la extensión C#
+
+## Comandos
+
+```powershell
+.\scripts\build.ps1      # Restaurar y compilar
+.\scripts\test.ps1       # Ejecutar pruebas
+.\scripts\publish.ps1    # Publicar ejecutable portable en releases\
+```
+
+## Uso
+
+- Arrastrar la ventana para moverla.
+- Clic derecho para ver opciones.

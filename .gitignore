@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # Artefactos publicados
 releases/
+
+# Paquete de etapas (no forma parte del código)
+etapa-*/

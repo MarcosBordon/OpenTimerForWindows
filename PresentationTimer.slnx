@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PresentationTimer.App/PresentationTimer.App.csproj" />
+    <Project Path="src/PresentationTimer.Core/PresentationTimer.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PresentationTimer.Tests/PresentationTimer.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -9,9 +9,11 @@
     <RootNamespace>PresentationTimer.App</RootNamespace>
     <AssemblyName>PresentationTimer</AssemblyName>
     <Product>Presentation Timer</Product>
-    <Version>0.3.0</Version>
+    <Company>Techint Ingeniería y Construcción</Company>
+    <Version>1.1.0</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <SatelliteResourceLanguages>es</SatelliteResourceLanguages>
+    <ApplicationIcon>Resources\PresentationTimer.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 
     <!-- Se aplican al publicar como single-file self-contained (ver scripts/publish.ps1) -->
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
@@ -26,6 +28,10 @@
     <!-- Sonidos incrustados: no se requieren archivos auxiliares junto al ejecutable -->
     <EmbeddedResource Include="Resources\Sounds\bamboo.wav" LogicalName="PresentationTimer.Sounds.bamboo.wav" />
     <EmbeddedResource Include="Resources\Sounds\bell.wav" LogicalName="PresentationTimer.Sounds.bell.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\PresentationTimer.ico" />
   </ItemGroup>
 
 </Project>

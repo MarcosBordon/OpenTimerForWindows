@@ -1,28 +1,33 @@
 # Presentation Timer
 
-Temporizador flotante para presentaciones. Portable, sin instalación, sin administrador y sin Internet.
+Floating countdown timer for presentations. Runs as a standard user, works offline, and stays on top of PowerPoint and Teams.
 
-Versión actual: **0.3.0**
+Current version: **1.1.0**
 
-## Requisitos de desarrollo
+## Development requirements
 
 - Windows 10/11 x64
-- .NET SDK 10 (LTS), fijado en `global.json`
+- .NET SDK 10 (LTS), pinned in `global.json`
 - Git
-- VS Code con la extensión C#
+- VS Code with the C# extension
+- Inno Setup 7 (only to build the installer)
 
-## Comandos
+## Commands
 
 ```powershell
-.\scripts\build.ps1      # Restaurar y compilar
-.\scripts\test.ps1       # Ejecutar pruebas
-.\scripts\publish.ps1    # Publicar ejecutable portable en releases\
+dotnet build -c Debug      # Build
+dotnet test                # Run tests
+dotnet run --project src/PresentationTimer.App   # Run the app
 ```
 
-## Uso
+Release build and installer: see `INSTALLER.md`.
 
-- Arrastrar la ventana para moverla.
-- Clic derecho para ver opciones.
-- `-5` / `+5` ajustan el tiempo durante Ready, Running y Paused.
-- Alertas: bambú a los 05:00 y timbre a los 02:00. Colores verde, amarillo, rojo y rojo intermitente al finalizar.
-- Modo compacto: solo el contador; los controles aparecen al pasar el mouse.
+## Usage
+
+- Drag the window to move it.
+- `+5` / `-5` adjust the time while Ready, Running or Paused.
+- ▶ Start / ⏸ Pause / ▶ Resume, and ↻ Reset.
+- Alerts: bamboo sound at 05:00 and bell at 02:00. Colors: green, yellow, red, and blinking red when finished.
+- Right-click for options: compact mode, initial time, opacity, volume, move to monitor, and close.
+- Settings are stored in `%LOCALAPPDATA%\PresentationTimer\settings.json`.
+- Error log: `%LOCALAPPDATA%\PresentationTimer\logs\errors.log`.

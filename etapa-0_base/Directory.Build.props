@@ -1,6 +1,0 @@
-<Project>
-  <!-- En Release no se generan archivos .pdb: el ejecutable publicado queda como archivo único -->
-  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-    <DebugType>none</DebugType>
-  </PropertyGroup>
-</Project>

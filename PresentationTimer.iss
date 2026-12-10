@@ -11,8 +11,8 @@
 ;
 ;  - No admin rights required: installs to %LOCALAPPDATA%\Programs\PresentationTimer
 ;  - User settings (%LOCALAPPDATA%\PresentationTimer) are kept on update and uninstall.
-;  - Code signing (optional): ISCC.exe /DAppVersion=1.1.0 /DSignToolName=techint
-;    "/Stechint=signtool.exe sign /fd SHA256 /tr <timestamp-url> /td SHA256 /n ""<certificate>"" $f"
+;  - Code signing (optional): ISCC.exe /DAppVersion=1.1.0 /DSignToolName=marcosbordon
+;    "/Smarcosbordon=signtool.exe sign /fd SHA256 /tr <timestamp-url> /td SHA256 /n ""<certificate>"" $f"
 ; =============================================================================
 
 #ifndef AppVersion
@@ -21,7 +21,7 @@
 
 #define AppName       "Presentation Timer"
 #define AppExeName    "PresentationTimer.exe"
-#define AppPublisher  "Techint Ingeniería y Construcción - IT"
+#define AppPublisher  "Marcos Bordon"
 #define SourceDir     "releases\v" + AppVersion
 #define IconFile      "src\PresentationTimer.App\Resources\PresentationTimer.ico"
 

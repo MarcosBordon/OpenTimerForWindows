@@ -2,7 +2,7 @@
 
 Temporizador flotante para presentaciones. Portable, sin instalación, sin administrador y sin Internet.
 
-Versión actual: **0.2.0**
+Versión actual: **0.3.0**
 
 ## Requisitos de desarrollo
 
@@ -24,3 +24,5 @@ Versión actual: **0.2.0**
 - Arrastrar la ventana para moverla.
 - Clic derecho para ver opciones.
 - `-5` / `+5` ajustan el tiempo durante Ready, Running y Paused.
+- Alertas: bambú a los 05:00 y timbre a los 02:00. Colores verde, amarillo, rojo y rojo intermitente al finalizar.
+- Modo compacto: solo el contador; los controles aparecen al pasar el mouse.

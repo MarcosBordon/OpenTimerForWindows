@@ -491,3 +491,8 @@ etapa-*/
 
 # La regla *.app (macOS) coincide con PresentationTimer.App en Windows
 !src/PresentationTimer.App/
+
+Especificacation.md
+
+# Configuración local de VS Code (.NET 10 del usuario)
+.vscode/settings.json

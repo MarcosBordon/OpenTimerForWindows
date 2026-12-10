@@ -1,7 +1,0 @@
-{
-  "terminal.integrated.env.windows": {
-    "PATH": "${env:LOCALAPPDATA}\\Microsoft\\dotnet;${env:PATH}",
-    "DOTNET_ROOT": "${env:LOCALAPPDATA}\\Microsoft\\dotnet"
-  },
-  "dotnet.dotnetPath": "${env:LOCALAPPDATA}\\Microsoft\\dotnet"
-}

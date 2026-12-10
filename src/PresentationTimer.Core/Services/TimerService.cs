@@ -17,6 +17,9 @@ public sealed class TimerService : ITimerService
     /// <summary>Máximo representable en formato mm:ss (99:59).</summary>
     public static readonly TimeSpan MaximumDuration = new(0, 99, 59);
 
+    /// <summary>Incremento / reducción de los botones +5 / -5 (DEV-0201 / DEV-0202).</summary>
+    public static readonly TimeSpan AdjustmentStep = TimeSpan.FromSeconds(300);
+
     private readonly ITimeSource _clock;
     private readonly object _sync = new();
     private TimeSpan _duration;
@@ -109,6 +112,62 @@ public sealed class TimerService : ITimerService
         }
 
         return remaining;
+    }
+
+    /// <summary>Suma 5 minutos al tiempo restante y a la duración total (DEV-0201 / DEV-0203).</summary>
+    public bool AddFiveMinutes() => Adjust(AdjustmentStep);
+
+    /// <summary>Resta 5 minutos sin permitir valores negativos (DEV-0202 / DEV-0203).</summary>
+    public bool RemoveFiveMinutes() => Adjust(-AdjustmentStep);
+
+    private bool Adjust(TimeSpan delta)
+    {
+        bool finishedBefore;
+        var finishedNow = false;
+        bool applied;
+
+        lock (_sync)
+        {
+            finishedBefore = UpdateFinishedUnsafe();
+            if (_state == TimerState.Finished)
+            {
+                applied = false;
+            }
+            else
+            {
+                var elapsed = _clock.Elapsed;
+                var remaining = RemainingUnsafe();
+                var minimum = _state == TimerState.Ready ? MinimumDuration : TimeSpan.Zero;
+
+                var target = remaining + delta;
+                if (target > MaximumDuration)
+                {
+                    target = MaximumDuration;
+                }
+
+                if (target < minimum)
+                {
+                    target = minimum;
+                }
+
+                applied = target != remaining;
+                _duration = elapsed + target;
+
+                if (target == TimeSpan.Zero)
+                {
+                    _clock.Stop();
+                    _state = TimerState.Finished;
+                    finishedNow = true;
+                }
+            }
+        }
+
+        if (finishedBefore || finishedNow)
+        {
+            OnStateChanged(TimerState.Finished);
+        }
+
+        return applied;
     }
 
     private bool TryTransition(TimerState from, TimerState to, Action action)

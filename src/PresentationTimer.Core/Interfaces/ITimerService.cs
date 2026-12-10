@@ -18,4 +18,7 @@ public interface ITimerService
     bool Resume();
     void Reset();
     TimeSpan GetRemainingTime();
+
+    bool AddFiveMinutes();
+    bool RemoveFiveMinutes();
 }

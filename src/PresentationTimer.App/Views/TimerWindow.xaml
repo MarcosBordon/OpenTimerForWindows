@@ -12,12 +12,31 @@
         ShowInTaskbar="True"
         >
 
-    <!-- Ventana flotante (DEV-0105): sin barra de título, fondo oscuro, bordes redondeados, arrastrable -->
-    <Border CornerRadius="16"
+    <Window.Resources>
+        <!-- Botones compactos con íconos (Segoe MDL2 Assets, incluida en Windows 10/11) -->
+        <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource ControlButton}">
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style x:Key="GlyphButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style x:Key="SideColumn" TargetType="StackPanel">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <!-- Ventana flotante horizontal: [-5/+5] [contador] [iniciar/reiniciar] -->
+    <Border CornerRadius="12"
             Background="#F2161616"
             BorderBrush="#40FFFFFF"
             BorderThickness="1"
-            Padding="20,8,20,12"
+            Padding="6,4"
             MouseLeftButtonDown="OnDragAreaMouseLeftButtonDown">
 
         <Border.ContextMenu>
@@ -26,13 +45,33 @@
             </ContextMenu>
         </Border.ContextMenu>
 
-        <StackPanel>
-            <!-- Contador centrado -->
-            <TextBlock Text="{Binding DisplayTime}"
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Izquierda: ajuste de tiempo -->
+            <StackPanel Grid.Column="0" Style="{StaticResource SideColumn}">
+                <Button Content="+5" ToolTip="Sumar 5 minutos"
+                        Command="{Binding AddFiveMinutesCommand}"
+                        Style="{StaticResource IconButton}" />
+                <Button Content="-5" ToolTip="Restar 5 minutos"
+                        Command="{Binding RemoveFiveMinutesCommand}"
+                        Style="{StaticResource IconButton}" />
+            </StackPanel>
+
+            <!-- Centro: contador -->
+            <TextBlock Grid.Column="1"
+                       Text="{Binding DisplayTime}"
                        FontFamily="Segoe UI"
-                       FontSize="64"
+                       FontSize="52"
                        FontWeight="SemiBold"
-                       HorizontalAlignment="Center"
+                       LineStackingStrategy="BlockLineHeight"
+                       LineHeight="60"
+                       Margin="8,0"
+                       VerticalAlignment="Center"
                        TextAlignment="Center">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
@@ -41,30 +80,30 @@
                 </TextBlock.Style>
             </TextBlock>
 
-            <!-- Controles -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
-                <StackPanel.Style>
-                    <Style TargetType="StackPanel">
-                        <Setter Property="Visibility" Value="Visible" />
-                    </Style>
-                </StackPanel.Style>
-
-                <Button Content="Iniciar"
-                        Command="{Binding StartCommand}"
-                        Visibility="{Binding IsReady, Converter={StaticResource BoolToVisibility}}"
-                        Style="{StaticResource ControlButton}" />
-                <Button Content="Pausar"
-                        Command="{Binding PauseCommand}"
-                        Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
-                        Style="{StaticResource ControlButton}" />
-                <Button Content="Continuar"
-                        Command="{Binding ResumeCommand}"
-                        Visibility="{Binding IsPaused, Converter={StaticResource BoolToVisibility}}"
-                        Style="{StaticResource ControlButton}" />
-                <Button Content="Reiniciar"
+            <!-- Derecha: iniciar / pausar / continuar y reiniciar -->
+            <StackPanel Grid.Column="2" Style="{StaticResource SideColumn}">
+                <Grid>
+                    <Button Content="&#xE768;" ToolTip="Iniciar"
+                            Command="{Binding StartCommand}"
+                            Visibility="{Binding IsReady, Converter={StaticResource BoolToVisibility}}"
+                            Style="{StaticResource GlyphButton}" />
+                    <Button Content="&#xE769;" ToolTip="Pausar"
+                            Command="{Binding PauseCommand}"
+                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
+                            Style="{StaticResource GlyphButton}" />
+                    <Button Content="&#xE768;" ToolTip="Continuar"
+                            Command="{Binding ResumeCommand}"
+                            Visibility="{Binding IsPaused, Converter={StaticResource BoolToVisibility}}"
+                            Style="{StaticResource GlyphButton}" />
+                    <!-- Mantiene el espacio cuando el temporizador finaliza -->
+                    <Button Content="&#xE768;" IsEnabled="False"
+                            Visibility="{Binding IsFinished, Converter={StaticResource BoolToVisibility}}"
+                            Style="{StaticResource GlyphButton}" />
+                </Grid>
+                <Button Content="&#xE72C;" ToolTip="Reiniciar"
                         Command="{Binding ResetCommand}"
-                        Style="{StaticResource ControlButton}" />
+                        Style="{StaticResource GlyphButton}" />
             </StackPanel>
-        </StackPanel>
+        </Grid>
     </Border>
 </Window>

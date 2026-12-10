@@ -1,4 +1,5 @@
 using System.Windows;
+using PresentationTimer.App.Services;
 using PresentationTimer.App.ViewModels;
 using PresentationTimer.App.Views;
 using PresentationTimer.Core.Services;
@@ -13,6 +14,7 @@ public partial class App : Application
     private const int InitialMinutes = 15;
 
     private MainViewModel? _viewModel;
+    private AudioService? _audio;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -22,8 +24,12 @@ public partial class App : Application
             new StopwatchTimeSource(),
             TimeSpan.FromMinutes(InitialMinutes));
 
+        _audio = new AudioService();
+
         _viewModel = new MainViewModel(
-            timer);
+            timer,
+            new AlertService(),
+            _audio);
 
         var window = new TimerWindow(_viewModel);
         MainWindow = window;
@@ -33,6 +39,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _viewModel?.Dispose();
+        _audio?.Dispose();
         base.OnExit(e);
     }
 }

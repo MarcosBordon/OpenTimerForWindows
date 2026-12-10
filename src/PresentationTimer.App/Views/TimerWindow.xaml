@@ -28,6 +28,16 @@
         </Style>
         <Style x:Key="SideColumn" TargetType="StackPanel">
             <Setter Property="VerticalAlignment" Value="Center" />
+            <!-- Modo compacto (DEV-0304): controles ocultos hasta pasar el mouse -->
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsCompact}" Value="True" />
+                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Window}}" Value="False" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </MultiDataTrigger>
+            </Style.Triggers>
         </Style>
     </Window.Resources>
 
@@ -41,6 +51,8 @@
 
         <Border.ContextMenu>
             <ContextMenu>
+                <MenuItem Header="Modo compacto" IsCheckable="True" IsChecked="{Binding IsCompact, Mode=TwoWay}" />
+                <Separator />
                 <MenuItem Header="Cerrar" Click="OnCloseClick" />
             </ContextMenu>
         </Border.ContextMenu>
@@ -76,6 +88,33 @@
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Setter Property="Foreground" Value="White" />
+                        <!-- Indicadores visuales (DEV-0303 / DEV-0305) -->
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding VisualState}" Value="Normal">
+                                <Setter Property="Foreground" Value="#FF4CAF50" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding VisualState}" Value="Warning">
+                                <Setter Property="Foreground" Value="#FFFFC107" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding VisualState}" Value="Critical">
+                                <Setter Property="Foreground" Value="#FFF44336" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding VisualState}" Value="Finished">
+                                <Setter Property="Foreground" Value="#FFF44336" />
+                                <DataTrigger.EnterActions>
+                                    <BeginStoryboard x:Name="BlinkStoryboard">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                             From="1" To="0.15" Duration="0:0:0.5"
+                                                             AutoReverse="True" RepeatBehavior="Forever" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.EnterActions>
+                                <DataTrigger.ExitActions>
+                                    <StopStoryboard BeginStoryboardName="BlinkStoryboard" />
+                                </DataTrigger.ExitActions>
+                            </DataTrigger>
+                        </Style.Triggers>
                     </Style>
                 </TextBlock.Style>
             </TextBlock>

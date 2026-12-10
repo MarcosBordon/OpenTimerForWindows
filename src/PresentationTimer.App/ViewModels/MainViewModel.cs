@@ -16,16 +16,24 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
     private readonly ITimerService _timer;
     private readonly DispatcherTimer _uiTimer;
+    private readonly IAlertService _alerts;
+    private readonly IAudioService _audio;
 
     private TimeSpan _remainingTime;
     private string _displayTime = "00:00";
     private TimerState _currentState = TimerState.Ready;
+    private VisualState _visualState = VisualState.Normal;
+    private bool _isCompact;
     private bool _disposed;
 
     public MainViewModel(
-        ITimerService timer)
+        ITimerService timer,
+        IAlertService alerts,
+        IAudioService audio)
     {
         _timer = timer ?? throw new ArgumentNullException(nameof(timer));
+        _alerts = alerts ?? throw new ArgumentNullException(nameof(alerts));
+        _audio = audio ?? throw new ArgumentNullException(nameof(audio));
 
         StartCommand = new RelayCommand(() => Execute(() => _timer.Start()), () => CurrentState == TimerState.Ready);
         PauseCommand = new RelayCommand(() => Execute(() => _timer.Pause()), () => CurrentState == TimerState.Running);
@@ -75,6 +83,19 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public bool IsPaused => CurrentState == TimerState.Paused;
     public bool IsFinished => CurrentState == TimerState.Finished;
 
+    public VisualState VisualState
+    {
+        get => _visualState;
+        private set => SetProperty(ref _visualState, value);
+    }
+
+    /// <summary>Modo compacto (DEV-0304): solo el contador; los controles aparecen al pasar el mouse.</summary>
+    public bool IsCompact
+    {
+        get => _isCompact;
+        set => SetProperty(ref _isCompact, value);
+    }
+
     // ---------- Comandos (DEV-0104 / DEV-0204) ----------
 
     public ICommand StartCommand { get; }
@@ -92,6 +113,18 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         RemainingTime = remaining;
         DisplayTime = TimeFormatter.Format(remaining);
         CurrentState = state;
+
+        var alert = _alerts.Evaluate(remaining, state);
+        if (alert == AlertType.TwoMinutes)
+        {
+            _audio.Play(SoundCue.Bell);
+        }
+        else if (alert == AlertType.FiveMinutes)
+        {
+            _audio.Play(SoundCue.Bamboo);
+        }
+
+        VisualState = AlertService.GetVisualState(remaining, state);
     }
 
     private void Execute(Action action)

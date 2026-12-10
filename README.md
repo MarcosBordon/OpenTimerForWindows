@@ -2,7 +2,7 @@
 
 Temporizador flotante para presentaciones. Portable, sin instalación, sin administrador y sin Internet.
 
-Versión actual: **0.1.0**
+Versión actual: **0.2.0**
 
 ## Requisitos de desarrollo
 
@@ -23,3 +23,4 @@ Versión actual: **0.1.0**
 
 - Arrastrar la ventana para moverla.
 - Clic derecho para ver opciones.
+- `-5` / `+5` ajustan el tiempo durante Ready, Running y Paused.

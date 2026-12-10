@@ -31,6 +31,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         PauseCommand = new RelayCommand(() => Execute(() => _timer.Pause()), () => CurrentState == TimerState.Running);
         ResumeCommand = new RelayCommand(() => Execute(() => _timer.Resume()), () => CurrentState == TimerState.Paused);
         ResetCommand = new RelayCommand(() => Execute(_timer.Reset));
+        AddFiveMinutesCommand = new RelayCommand(() => Execute(() => _timer.AddFiveMinutes()), CanAdjust);
+        RemoveFiveMinutesCommand = new RelayCommand(() => Execute(() => _timer.RemoveFiveMinutes()), CanAdjust);
 
         _uiTimer = new DispatcherTimer(DispatcherPriority.Normal) { Interval = RefreshInterval };
         _uiTimer.Tick += (_, _) => Refresh();
@@ -79,6 +81,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public ICommand PauseCommand { get; }
     public ICommand ResumeCommand { get; }
     public ICommand ResetCommand { get; }
+    public ICommand AddFiveMinutesCommand { get; }
+    public ICommand RemoveFiveMinutesCommand { get; }
 
     private void Refresh()
     {
@@ -95,6 +99,9 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         action();
         Refresh();
     }
+
+    /// <summary>Los ajustes funcionan en Ready, Running y Paused (DEV-0204).</summary>
+    private bool CanAdjust() => CurrentState != TimerState.Finished;
 
     public void Dispose()
     {

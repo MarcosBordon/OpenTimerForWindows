@@ -18,12 +18,12 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           persist-credentials: false
 
       - name: Install .NET 10 SDK
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -59,9 +59,10 @@ jobs:
 
       - name: Upload unsigned portable build
         if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: PresentationTimer-windows-x64-unsigned
           path: artifacts/portable/PresentationTimer.exe
           if-no-files-found: error
           retention-days: 14
+

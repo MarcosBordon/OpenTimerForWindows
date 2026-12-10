@@ -31,3 +31,7 @@ Release build and installer: see `INSTALLER.md`.
 - Right-click for options: compact mode, initial time, opacity, volume, move to monitor, and close.
 - Settings are stored in `%LOCALAPPDATA%\PresentationTimer\settings.json`.
 - Error log: `%LOCALAPPDATA%\PresentationTimer\logs\errors.log`.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

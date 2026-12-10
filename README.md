@@ -4,6 +4,10 @@ Floating countdown timer for presentations. Runs as a standard user, works offli
 
 Current version: **1.1.0**
 
+## Demo
+
+![Presentation Timer Demo](src/PresentationTimer.App/Resources/PresentationTimer-demo.gif)
+
 ## Development requirements
 
 - Windows 10/11 x64

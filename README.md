@@ -35,3 +35,7 @@ Release build and installer: see `INSTALLER.md`.
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+## Code Signin
+
+This project is applying for free code signing through the SignPath Foundation. If approved, future Windows releases will be signed using the SignPath Foundation service.

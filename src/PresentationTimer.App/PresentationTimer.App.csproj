@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PresentationTimer.App</RootNamespace>
+    <AssemblyName>PresentationTimer</AssemblyName>
+    <Product>Presentation Timer</Product>
+    <Company>Marcos Bordon</Company>
+    <Version>1.1.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Resources\PresentationTimer.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <!-- Se aplican al publicar como single-file self-contained (ver scripts/publish.ps1) -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PresentationTimer.Core\PresentationTimer.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Sonidos incrustados: no se requieren archivos auxiliares junto al ejecutable -->
+    <EmbeddedResource Include="Resources\Sounds\bamboo.wav" LogicalName="PresentationTimer.Sounds.bamboo.wav" />
+    <EmbeddedResource Include="Resources\Sounds\bell.wav" LogicalName="PresentationTimer.Sounds.bell.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\PresentationTimer.ico" />
+  </ItemGroup>
+
+</Project>

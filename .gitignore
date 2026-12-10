@@ -488,3 +488,6 @@ releases/
 
 # Paquete de etapas (no forma parte del código)
 etapa-*/
+
+# La regla *.app (macOS) coincide con PresentationTimer.App en Windows
+!src/PresentationTimer.App/

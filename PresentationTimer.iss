@@ -86,6 +86,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "{#SourceDir}\{#AppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "README.md";                  DestDir: "{app}"; Flags: ignoreversion
+Source: "LICENSE";                    DestDir: "{app}"; Flags: ignoreversion
 Source: "CHANGELOG.md";               DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
